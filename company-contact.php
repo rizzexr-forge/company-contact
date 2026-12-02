@@ -16,7 +16,12 @@ define( 'COMPANY_CONTACT_FILE', __FILE__ );
 define( 'COMPANY_CONTACT_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once COMPANY_CONTACT_DIR . 'includes/class-cc-logger.php';
+require_once COMPANY_CONTACT_DIR . 'includes/class-cc-rest.php';
+
 register_activation_hook( COMPANY_CONTACT_FILE, array( 'CC_Logger', 'create_table' ) );
 register_activation_hook( COMPANY_CONTACT_FILE, array( 'CC_Logger', 'schedule' ) );
+
 add_action( 'cc_rotate_logs', array( 'CC_Logger', 'rotate' ) );
+add_action( 'rest_api_init', array( 'CC_Rest', 'register_routes' ) );
+
 register_deactivation_hook( COMPANY_CONTACT_FILE, array( 'CC_Logger', 'unschedule' ) );
