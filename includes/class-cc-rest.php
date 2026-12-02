@@ -10,7 +10,7 @@ class CC_Rest {
             array(
                 'methods'             => 'POST',
                 'callback'            => array( 'CC_Rest', 'handle' ),
-                'permission_callback' => '__return_true',
+                'permission_callback' => array( 'CC_Rest', 'check_nonce' ),
             )
         );
     }
@@ -21,6 +21,16 @@ class CC_Rest {
             'message' => 'Hello'
             );
 
+    }
+
+    public static function check_nonce( $request ) {
+        $nonce = $request->get_header( 'X-WP-Nonce' );
+
+        if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
+            return new WP_error( 'cc_bad_nonce', 'Invalid nonce', array( 'status' =>  403 ) );
+        }
+
+        return true;
     }
 
 }
