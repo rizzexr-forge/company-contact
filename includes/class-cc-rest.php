@@ -16,9 +16,17 @@ class CC_Rest {
     }
 
     public static function handle ( $request ) {
+        $data = array(
+            'first_name' => sanitize_text_field( $request->get_param( 'first_name' ) ),
+            'last_name'  => sanitize_text_field( $request->get_param( 'last_name' ) ),
+            'subject'    => sanitize_text_field( $request->get_param( 'subject' ) ),
+            'message'    => wp_kses_post( $request->get_param( 'message' ) ),
+            'email'      => sanitize_email( $request->get_param( 'email' ) ),
+        );
+
         return array( 
             'success' => true,
-            'message' => 'Hello'
+            'message' => $data
             );
 
     }
