@@ -28,6 +28,11 @@ class CC_Rest {
             return new WP_Error( 'cc_spam', 'Spam detected', array( 'status' => 400 ) );
         }
 
+        $ts = (int) $request->get_param( 'ts' );
+        if ( ! $ts || time() - $ts < 3 ) {
+            return new WP_error( 'cc_too_fast', 'Form sumbited to fast', array( 'statuys' => 400 ) );
+        }
+
         $email = trim( (string) $request->get_param( 'email' ) );
         if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
             return new WP_Error( 'cc_bad_email', 'Invalid email', array( 'status' => 400 ) );
@@ -37,7 +42,6 @@ class CC_Rest {
             'success' => true,
             'message' => $data
             );
-
     }
 
     public static function check_nonce( $request ) {
