@@ -38,6 +38,14 @@ class CC_Rest {
             return new WP_Error( 'cc_bad_email', 'Invalid email', array( 'status' => 400 ) );
         }
 
+        $ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+        $key   = 'cc_rate_' . md5( $ip );
+        $count = (int) get_transient( $key );
+        if ( $count >= 5 ) {
+            return new WP_Error( 'cc_rate_limit', 'Too many requests', array( 'status' => 429 ) );
+        }
+        set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS);
+
         return array( 
             'success' => true,
             'message' => $data
