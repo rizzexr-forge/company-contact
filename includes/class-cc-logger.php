@@ -15,7 +15,7 @@ class CC_Logger {
     public static function create_table() {
         global $wpdb;
 
-        $table = self::table_name();
+        $table   = self::table_name();
         $charset = $wpdb->get_charset_collate();
 
         $sql = "CREATE TABLE $table (
@@ -31,7 +31,41 @@ class CC_Logger {
 
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         dbDelta( $sql );
+    }
 
+    public static function insert( $email, $result, $hubspot_id, $ip ) {
+        global $wpdb;
+
+        $wpdb->insert(
+            self::table_name(),
+            array(
+                'created_at' => current_time( 'mysql', true ),
+                'email'      => $email,
+                'result'     => $result,
+                'hubspot_id' => $hubspot_id,
+                'user_ip'    => $ip
+            )
+        );
+    }
+
+    public static function rotate() {
+        global $wpdb;
+
+        $limit = gmdate( 'Y-m-d H:i:s', time() - self::retention_days() * DAY_IN_SECONDS );
+
+        $wpdb->query(
+            $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s', self::table_name(), $limit )
+        );
+    }
+
+    public static function schedule() {
+        if ( ! wp_next_scheduled( 'cc_rotate_logs' ) ) {
+            wp_schedule_event( time(), 'daily', 'cc_rotate_logs' );
+        }
+    }
+
+    public static function unschedule() {
+        wp_clear_scheduled_hook( 'cc_rotate_logs' );
     }
 
 }
