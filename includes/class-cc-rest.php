@@ -46,10 +46,12 @@ class CC_Rest {
         }
         set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS);
 
-        return array( 
-            'success' => true,
-            'message' => $data
-            );
+        $sent = CC_Mailer::send( $data );
+        $result = $sent ? 'ok' : 'mail_failed';
+
+        CC_Logger::insert( $data['email'], $result, '', $ip );
+
+        return array( 'success' => $sent );
     }
 
     public static function check_nonce( $request ) {
