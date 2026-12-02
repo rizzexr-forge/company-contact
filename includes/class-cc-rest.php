@@ -20,9 +20,14 @@ class CC_Rest {
             'first_name' => sanitize_text_field( $request->get_param( 'first_name' ) ),
             'last_name'  => sanitize_text_field( $request->get_param( 'last_name' ) ),
             'subject'    => sanitize_text_field( $request->get_param( 'subject' ) ),
-            'message'    => wp_kses_post( $request->get_param( 'message' ) ),
+            'message'    => wp_kses_post( (string) $request->get_param( 'message' ) ),
             'email'      => sanitize_email( $request->get_param( 'email' ) ),
         );
+
+        $email = trim( (string) $request->get_param( 'email' ) );
+        if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+            return new WP_Error( 'cc_bad_email', 'Invalid email', array( 'status' => 400 ) );
+        }
 
         return array( 
             'success' => true,
