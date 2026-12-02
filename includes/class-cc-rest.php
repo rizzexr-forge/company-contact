@@ -24,6 +24,10 @@ class CC_Rest {
             'email'      => sanitize_email( $request->get_param( 'email' ) ),
         );
 
+        if ( ! empty( $request->get_param( 'website' ) ) ) {
+            return new WP_Error( 'cc_spam', 'Spam detected', array( 'status' => 400 ) );
+        }
+
         $email = trim( (string) $request->get_param( 'email' ) );
         if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
             return new WP_Error( 'cc_bad_email', 'Invalid email', array( 'status' => 400 ) );
