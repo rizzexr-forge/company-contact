@@ -1,1 +1,0 @@
-{"version":1,"defects":{"Test_Contact::test_honeypot_is_rejected":3},"times":{"Test_Contact::test_request_without_nonce_is_rejected":0.066,"Test_Contact::test_bad_email_is_rejected":0.008,"Test_Contact::test_sixth_request_is_rate_limited":0.011,"Test_Contact::test_honeypot_is_rejected":0.005}}

@@ -2,3 +2,4 @@ node_modules/
 vendor/
 .wp-env.override.json
 dev/
+.phpunit.result.cache
