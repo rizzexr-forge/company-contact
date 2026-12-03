@@ -6,5 +6,6 @@
     "textdomain": "company-contact",
     "editorScript": "file:./editor.js",
     "render": "file:./render.php",
-    "viewScript": "file:./view.js"
+    "viewScript": "file:./view.js",
+    "version": "1.0.1"
 }

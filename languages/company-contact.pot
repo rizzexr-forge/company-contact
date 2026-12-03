@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T10:20:50+00:00\n"
+"POT-Creation-Date: 2026-12-03T11:04:20+00:00\n"
 "Project-Id-Version: Company contact 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/company-contact\n"
 "X-Domain: company-contact\n"
@@ -29,27 +29,43 @@ msgstr ""
 msgid "Ivan Presnyakov"
 msgstr ""
 
+#: blocks/contact-form/render.php:6
+msgid "Sending..."
+msgstr ""
+
 #: blocks/contact-form/render.php:7
+msgid "Sent!"
+msgstr ""
+
+#: blocks/contact-form/render.php:8
+msgid "Network error"
+msgstr ""
+
+#: blocks/contact-form/render.php:9
+msgid "Mail was not sent"
+msgstr ""
+
+#: blocks/contact-form/render.php:13
 msgid "First Name"
 msgstr ""
 
-#: blocks/contact-form/render.php:11
+#: blocks/contact-form/render.php:17
 msgid "Last Name"
 msgstr ""
 
-#: blocks/contact-form/render.php:15
+#: blocks/contact-form/render.php:21
 msgid "Subject"
 msgstr ""
 
-#: blocks/contact-form/render.php:19
+#: blocks/contact-form/render.php:25
 msgid "E-mail"
 msgstr ""
 
-#: blocks/contact-form/render.php:23
+#: blocks/contact-form/render.php:29
 msgid "Message"
 msgstr ""
 
-#: blocks/contact-form/render.php:31
+#: blocks/contact-form/render.php:37
 msgid "Send"
 msgstr ""
 

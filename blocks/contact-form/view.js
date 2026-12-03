@@ -14,7 +14,7 @@ document.querySelectorAll( '.cc-form' ).forEach( function ( form ) {
 
         const data = Object.fromEntries( new FormData( form ) );
         data.message = form.querySelector( '.cc-message' ).innerHTML;
-        status.textContent = 'Sending...';
+        status.textContent = form.dataset.sending;
 
         try {
             const response = await fetch( form.dataset.url, {
@@ -26,9 +26,9 @@ document.querySelectorAll( '.cc-form' ).forEach( function ( form ) {
                 body: JSON.stringify( data ),
             } );
             const result = await response.json();
-            status.textContent = result.success ? 'Sent!' : result.message || 'Mail was not sent';
+            status.textContent = result.success ? form.dataset.sent : result.message || form.dataset.failed;
         } catch ( error ) {
-            status.textContent = 'Network error';
+            status.textContent = form.dataset.error;
         }
     } );
 } );

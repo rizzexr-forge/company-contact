@@ -26,3 +26,15 @@ msgstr "Новое сообщение с сайта"
 
 msgid "You have a new message:"
 msgstr "Вам пришло новое сообщение:"
+
+msgid "Sending..."
+msgstr "Отправляем..."
+
+msgid "Sent!"
+msgstr "Отправлено!"
+
+msgid "Network error"
+msgstr "Ошибка сети"
+
+msgid "Mail was not sent"
+msgstr "Письмо не отправлено"

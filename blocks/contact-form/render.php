@@ -1,7 +1,11 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
 <form class="cc-form"
-    data-url="<?php echo esc_url( rest_url( 'company/v1/contact' ) ); ?>"
-    data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>">    
+	data-url="<?php echo esc_url( rest_url( 'company/v1/contact' ) ); ?>"
+	data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>"
+	data-sending="<?php esc_attr_e( 'Sending...', 'company-contact' ); ?>"
+	data-sent="<?php esc_attr_e( 'Sent!', 'company-contact' ); ?>"
+	data-error="<?php esc_attr_e( 'Network error', 'company-contact' ); ?>"
+	data-failed="<?php esc_attr_e( 'Mail was not sent', 'company-contact' ); ?>">   
 
     <p>
         <label><?php esc_html_e( 'First Name', 'company-contact' ); ?><br>
