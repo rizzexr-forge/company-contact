@@ -1,0 +1,9 @@
+{
+    "apiVersion": 3,
+    "name": "company/contact-form",
+    "title": "Contact Form",
+    "category": "widgets",
+    "textdomain": "company-contact",
+    "editorScript": "file:./editor.js",
+    "render": "file:./render.php"
+}
