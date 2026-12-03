@@ -31,3 +31,8 @@ add_action( 'admin_menu', array( 'CC_Settings', 'add_page' ) );
 add_action( 'admin_init', array( 'CC_Settings', 'register' ) );
 
 register_deactivation_hook( COMPANY_CONTACT_FILE, array( 'CC_Logger', 'unschedule' ) );
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+    require_once COMPANY_CONTACT_DIR . 'includes/class-cc-cli.php';
+    WP_CLI::add_command( 'company-contact hubspot-test', array( 'CC_CLI', 'hubspot_test' ) );
+}

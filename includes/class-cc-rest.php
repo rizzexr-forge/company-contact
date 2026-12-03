@@ -49,7 +49,11 @@ class CC_Rest {
         $sent = CC_Mailer::send( $data );
         $result = $sent ? 'ok' : 'mail_failed';
 
-        CC_Logger::insert( $data['email'], $result, '', $ip );
+        // CC_Logger::insert( $data['email'], $result, '', $ip );
+
+        $hubspot = CC_HubSpot::create_contact( $data );
+        $hubspot_id = is_wp_error( $hubspot ) ? '' : $hubspot;
+        CC_Logger::insert ( $data['email'], $result, $hubspot_id, $ip );
 
         return array( 'success' => $sent );
     }
