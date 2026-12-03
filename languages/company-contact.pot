@@ -1,0 +1,67 @@
+# Copyright (C) 2026 Ivan Presnyakov
+# This file is distributed under the same license as the Company contact plugin.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-03T10:20:50+00:00\n"
+"Project-Id-Version: Company contact 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/company-contact\n"
+"X-Domain: company-contact\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: company-contact.php:5
+msgid "Company contact"
+msgstr ""
+
+#. Description of the plugin
+#: company-contact.php:7
+msgid "Contact form: Gutenberg block, REST API, HubSpot."
+msgstr ""
+
+#. Author of the plugin
+#: company-contact.php:11
+msgid "Ivan Presnyakov"
+msgstr ""
+
+#: blocks/contact-form/render.php:7
+msgid "First Name"
+msgstr ""
+
+#: blocks/contact-form/render.php:11
+msgid "Last Name"
+msgstr ""
+
+#: blocks/contact-form/render.php:15
+msgid "Subject"
+msgstr ""
+
+#: blocks/contact-form/render.php:19
+msgid "E-mail"
+msgstr ""
+
+#: blocks/contact-form/render.php:23
+msgid "Message"
+msgstr ""
+
+#: blocks/contact-form/render.php:31
+msgid "Send"
+msgstr ""
+
+#: includes/class-cc-mailer.php:11
+msgid "New contact message"
+msgstr ""
+
+#: includes/class-cc-mailer.php:16
+msgid "You have a new message:"
+msgstr ""
+
+#: blocks/contact-form/block.json
+msgctxt "block title"
+msgid "Contact Form"
+msgstr ""

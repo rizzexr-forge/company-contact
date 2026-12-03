@@ -1,0 +1,28 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru_RU\n"
+
+msgid "First Name"
+msgstr "Имя"
+
+msgid "Last Name"
+msgstr "Фамилия"
+
+msgid "Subject"
+msgstr "Тема"
+
+msgid "E-mail"
+msgstr "Эл. почта"
+
+msgid "Message"
+msgstr "Сообщение"
+
+msgid "Send"
+msgstr "Отправить"
+
+msgid "New contact message"
+msgstr "Новое сообщение с сайта"
+
+msgid "You have a new message:"
+msgstr "Вам пришло новое сообщение:"
