@@ -30,7 +30,7 @@ class CC_Rest {
 
         $ts = (int) $request->get_param( 'ts' );
         if ( ! $ts || time() - $ts < 3 ) {
-            return new WP_error( 'cc_too_fast', 'Form sumbited to fast', array( 'statuys' => 400 ) );
+            return new WP_error( 'cc_too_fast', 'Form sumbited to fast', array( 'status' => 400 ) );
         }
 
         $email = trim( (string) $request->get_param( 'email' ) );
