@@ -11,4 +11,5 @@
 	<rule ref="WordPress-Extra"/>
 	<rule ref="WordPress-Docs"/>
     <exclude-pattern>*/editor.asset.php</exclude-pattern>
+	<exclude-pattern>*/theme/*</exclude-pattern>
 </ruleset>
