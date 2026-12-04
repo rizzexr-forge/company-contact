@@ -29,7 +29,7 @@ npx wp-env run cli wp post create --post_type=page --post_title=Renewable --post
 { "config": { "CC_HUBSPOT_TOKEN": "ключ" } }
 ```
 
-Права ключа: `crm.objects.contacts.read`, `crm.objects.contacts.write`. Используется Service Key (новые Private App [не создаются](https://developers.hubspot.com/changelog/legacy-private-app-creation-sunset)).
+Права ключа: `crm.objects.contacts.read`, `crm.objects.contacts.write`. Используется Service Key (новые Private App не создаются).
 
 ```bash
 npx wp-env start
