@@ -11,6 +11,7 @@ add_action(
 	function () {
 		$uri = get_template_directory_uri();
 		wp_enqueue_style( 'marvel-main', $uri . '/css/main.css', array(), '1.0.0' );
+		wp_enqueue_style( 'marvel-form', $uri . '/css/form.css', array( 'marvel-main' ), '1.0.0' );
 		wp_enqueue_script( 'marvel-main', $uri . '/js/main.js', array(), '1.0.0', true );
 	}
 );
