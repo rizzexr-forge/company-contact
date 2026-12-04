@@ -448,6 +448,7 @@
                     <div class="col-12 col-lg-6">
                         <p class="contact__text">We love hearing from you.<br>Please send your notes and inquiries to</p>
                         <a href="mailto:info@marvelpowergroup.com" class="contact__email">info@marvelpowergroup.com</a>
+                        <?php echo do_blocks( '<!-- wp:company/contact-form /-->' ); ?>
                     </div>
 
                 </div>
