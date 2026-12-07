@@ -1,7 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const { getFormTokens, payload, getLogCount } = require('./helpers');
 
-// Отправляет запрос в API. Если headers не заданы, подставляется верный nonce.
 async function post(request, url, nonce, data, headers) {
   return request.post(url, {
     headers: headers ?? { 'X-WP-Nonce': nonce },
@@ -38,7 +37,7 @@ test('F-03b: e-mail без точки в домене отклоняется с�
   expect(body.message).toBe('Invalid email');
 });
 
-// F-04: ts из будущего и ts без значения. Проверка «сразу после загрузки»
+// F-04: 
 for (const [name, overrides] of [
   ['ts из будущего', (ts) => ({ ts: ts + 3600 })],
   ['ts не передан', () => ({ ts: undefined })],
@@ -84,7 +83,7 @@ for (const [name, headers, code] of [
 }
 
 
- // F-11: успешный запрос создаёт запись в логе
+ // F-11: 
 test('F-11: успешная отправка создаёт запись в cc_logs', async ({ page, request }) => {
   const { nonce, ts, url } = await getFormTokens(page);
   const email = `pw-f11-${Date.now()}@example.com`;
@@ -100,7 +99,7 @@ test('F-11: успешная отправка создаёт запись в cc_
   expect(await getLogCount(email)).toBe(1);
 });
 
-// F-12: отклонённый запрос не создаёт запись в логе
+// F-12: 
 test('F-12: отклонённый запрос не записывается в cc_logs', async ({ page, request }) => {
   const { nonce, ts, url } = await getFormTokens(page);
   const email = `pw-f12-${Date.now()}@example.com`;
