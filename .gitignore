@@ -3,3 +3,10 @@ vendor/
 .wp-env.override.json
 dev/
 .phpunit.result.cache
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
