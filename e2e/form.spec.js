@@ -3,7 +3,6 @@ const { test, expect } = require('@playwright/test');
 
 const API_URL = /company(\/|%2F)v1(\/|%2F)contact/;
 
-// Заполняет форму. Любое поле можно переопределить через data.
 async function fillForm(page, data = {}) {
   const form = page.locator('.cc-form');
   const values = {
@@ -49,7 +48,6 @@ test('F-01: успешная отправка', async ({ page }) => {
   await page.goto('/electricity/');
   const form = await fillForm(page);
 
-  // Time-trap: форма принимается только через 3 секунды после загрузки страницы.
   await page.waitForTimeout(3500);
 
   const [response] = await Promise.all([
@@ -58,7 +56,6 @@ test('F-01: успешная отправка', async ({ page }) => {
   ]);
 
   expect(response.status()).toBe(200);
-  // Локально нет почтового сервера, поэтому допустимы оба текста.
   await expect(form.locator('p').last()).toHaveText(/Sent!|Mail was not sent/);
 });
 
@@ -109,7 +106,6 @@ test('F-09: форматирование сообщения доходит до 
   await page.goto('/electricity/');
   const form = await fillForm(page);
 
-  // Выделяем весь текст в редакторе и делаем жирным.
   await form.locator('.cc-message').click();
   await page.keyboard.press('Control+A');
   await form.locator('[data-cmd="bold"]').click();
@@ -127,9 +123,7 @@ test('F-09: форматирование сообщения доходит до 
 });
 
 
-// F-10: отображение серверной ошибки под формой
 test('F-10: серверная ошибка отображается под формой', async ({ page }) => {
-  // Подменяем ответ REST API на ошибку 400.
   await page.route(API_URL, async (route) => {
     await route.fulfill({
       status: 400,
