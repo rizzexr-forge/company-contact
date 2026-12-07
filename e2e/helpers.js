@@ -1,6 +1,4 @@
 const { execSync } = require('child_process');
-// Открывает страницу и достаёт из формы данные, которые выдал сервер:
-// nonce, временную метку ts и адрес API.
 async function getFormTokens(page) {
   await page.goto('/electricity/');
   const form = page.locator('.cc-form');
@@ -10,7 +8,6 @@ async function getFormTokens(page) {
   return { nonce, ts, url };
 }
 
-// Корректное тело запроса. ts сдвинут на 10 секунд назад, чтобы пройти time-trap.
 function payload(ts, overrides = {}) {
   return {
     first_name: 'Ivan',
@@ -24,7 +21,6 @@ function payload(ts, overrides = {}) {
   };
 }
 
-// Возвращает количество записей в логе для указанного e-mail.
 function getLogCount(email) {
   const sql = `SELECT COUNT(*) FROM wp_cc_logs WHERE email = '${email}'`;
 
