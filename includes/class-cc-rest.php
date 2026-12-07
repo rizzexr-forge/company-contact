@@ -34,12 +34,14 @@ class CC_Rest {
 	 * @return array|WP_Error
 	 */
 	public static function handle( $request ) {
+		$raw_email = $request->get_param( 'email' );
+
 		$data = array(
 			'first_name' => sanitize_text_field( $request->get_param( 'first_name' ) ),
 			'last_name'  => sanitize_text_field( $request->get_param( 'last_name' ) ),
 			'subject'    => sanitize_text_field( $request->get_param( 'subject' ) ),
 			'message'    => wp_kses_post( (string) $request->get_param( 'message' ) ),
-			'email'      => sanitize_email( $request->get_param( 'email' ) ),
+			'email'      => sanitize_email( is_string( $raw_email ) ? trim( $raw_email ) : '' ),
 		);
 
 		if ( ! empty( $request->get_param( 'website' ) ) ) {
@@ -51,8 +53,13 @@ class CC_Rest {
 			return new WP_Error( 'cc_too_fast', __( 'Form submitted too fast', 'company-contact' ), array( 'status' => 400 ) );
 		}
 
-		$email = trim( (string) $request->get_param( 'email' ) );
-		if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+		foreach ( array( 'first_name', 'last_name', 'subject', 'message' ) as $field ) {
+			if ( '' === trim( wp_strip_all_tags( $data[ $field ] ) ) ) {
+				return new WP_Error( 'cc_missing_field', __( 'Please fill in all fields', 'company-contact' ), array( 'status' => 400 ) );
+			}
+		}
+
+		if ( ! filter_var( $data['email'], FILTER_VALIDATE_EMAIL ) ) {
 			return new WP_Error( 'cc_bad_email', __( 'Invalid email', 'company-contact' ), array( 'status' => 400 ) );
 		}
 
