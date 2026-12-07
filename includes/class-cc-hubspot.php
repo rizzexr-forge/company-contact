@@ -26,6 +26,7 @@ class CC_HubSpot {
 		$response = wp_remote_post(
 			'https://api.hubapi.com/crm/v3/objects/contacts',
 			array(
+				'timeout' => 10,
 				'headers' => array(
 					'Authorization' => 'Bearer ' . CC_HUBSPOT_TOKEN,
 					'Content-Type'  => 'application/json',
@@ -46,11 +47,22 @@ class CC_HubSpot {
 			return $response;
 		}
 
-		if ( 201 !== wp_remote_retrieve_response_code( $response ) ) {
+		$code = wp_remote_retrieve_response_code( $response );
+
+		if ( 409 === $code ) {
+			return new WP_Error( 'cc_hubspot_duplicate', __( 'Contact already exists in HubSpot', 'company-contact' ) );
+		}
+
+		if ( 201 !== $code ) {
 			return new WP_Error( 'cc_hubspot', __( 'HubSpot request failed', 'company-contact' ) );
 		}
 
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
-		return $body['id'];
+
+		if ( ! is_array( $body ) || empty( $body['id'] ) ) {
+			return new WP_Error( 'cc_hubspot', __( 'HubSpot request failed', 'company-contact' ) );
+		}
+
+		return (string) $body['id'];
 	}
 }
